@@ -2,31 +2,70 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Interactive plots</title>
   <style>
-    body { font-family: sans-serif; max-width: 700px; margin: 40px auto; padding: 0 20px; }
+    :root { color-scheme: light dark; }
+    body { font-family: sans-serif; max-width: 700px; margin: 40px auto; padding: 0 20px; line-height: 1.5; }
     li { margin: 8px 0; }
+    p.note, footer { color: #666; font-size: 0.9em; }
+    @media (prefers-color-scheme: dark) { p.note, footer { color: #aaa; } }
   </style>
 </head>
 <body>
   <h1>Interactive plots</h1>
-
-  <h2>Normalized links</h2>
-  <ul>
-    <li><a href="normalized-links/chord_all.html">All domains</a></li>
-    <li><a href="normalized-links/chord_ps.html">Physical Sciences</a></li>
-    <li><a href="normalized-links/chord_ls.html">Life sciences</a></li>
-    <li><a href="normalized-links/chord_hs.html">Health Sciences</a></li>
-    <li><a href="normalized-links/chord_ss.html">Social Sciences</a></li>
-  </ul>
+  <p>
+    Chord diagrams of the collaboration among Catalan universities, built from
+    co-authored publications (2006&ndash;2026). Each arc is a university and each
+    chord joins two universities. Hover over an arc or a chord for details.
+    These are the interactive versions of the figures in the paper
+    <em>Mapping Collaboration Among Catalan Universities Through Co-authored Publications</em>.
+  </p>
 
   <h2>Total links</h2>
+  <p class="note">
+    A link is a publication in which authors of two universities appear together.
+    Chord width is the number of links between the two universities and arc length is
+    the total links of a university.
+  </p>
   <ul>
     <li><a href="total-links/chord_all.html">All domains</a></li>
-    <li><a href="total-links/chord_ps.html">Physical Sciences</a></li>
+    <li><a href="total-links/chord_ps.html">Physical sciences</a></li>
+    <li><a href="total-links/chord_hs.html">Health sciences</a></li>
     <li><a href="total-links/chord_ls.html">Life sciences</a></li>
-    <li><a href="total-links/chord_hs.html">Health Sciences</a></li>
-    <li><a href="total-links/chord_ss.html">Social Sciences</a></li>
+    <li><a href="total-links/chord_ss.html">Social sciences</a></li>
   </ul>
+
+  <h2>Normalized links</h2>
+  <p class="note">
+    Links normalized by the number of publications of both universities (cosine
+    rule) and multiplied by 100, to compensate for university size. Chord width is
+    this strength and arc length is the sum of the strengths of a university's
+    connections.
+  </p>
+  <ul>
+    <li><a href="normalized-links/chord_all.html">All domains</a></li>
+    <li><a href="normalized-links/chord_ps.html">Physical sciences</a></li>
+    <li><a href="normalized-links/chord_hs.html">Health sciences</a></li>
+    <li><a href="normalized-links/chord_ls.html">Life sciences</a></li>
+    <li><a href="normalized-links/chord_ss.html">Social sciences</a></li>
+  </ul>
+
+  <details>
+    <summary>University acronyms</summary>
+    <p class="note">
+      UB: Universitat de Barcelona &middot; UAB: Universitat Aut&ograve;noma de Barcelona &middot;
+      UPC: Universitat Polit&egrave;cnica de Catalunya &middot; UPF: Universitat Pompeu Fabra &middot;
+      UdG: Universitat de Girona &middot; UdL: Universitat de Lleida &middot;
+      URV: Universitat Rovira i Virgili &middot; URL: Universitat Ramon Llull &middot;
+      UVic-UCC: Universitat de Vic &ndash; Universitat Central de Catalunya &middot;
+      UIC: Universitat Internacional de Catalunya &middot; UAO-CEU: Universitat Abat Oliba CEU &middot;
+      UOC: Universitat Oberta de Catalunya
+    </p>
+  </details>
+
+  <footer>
+    Code and README: <a href="https://github.com/AdriRed/science-squared-avbd">github.com/AdriRed/science-squared-avbd</a>
+  </footer>
 </body>
 </html>
